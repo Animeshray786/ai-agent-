@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Full hex values – read by the JS theme-switcher in App.tsx */
+  --primary-50:  #eef2ff;
+  --primary-100: #e0e7ff;
+  --primary-500: #6366f1;
+  --primary-600: #4f46e5;
+  --primary-700: #4338ca;
+  --primary-900: #312e81;
+
+  /*
+   * Comma-separated RGB channels – used by rgba() in plain CSS rules below.
+   * Kept separate from the hex vars so the JS theme-switcher can update both
+   * independently without breaking anything.
+   */
+  --primary-50-rgb:  238, 242, 255;
+  --primary-100-rgb: 224, 231, 255;
+  --primary-500-rgb: 99, 102, 241;
+  --primary-600-rgb: 79, 70, 229;
+  --primary-700-rgb: 67, 56, 202;
+  --primary-900-rgb: 49, 46, 129;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 50%, #030712 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer components {
+  /* ── Glassmorphic Cards ─────────────────────────────────────────────── */
+  .glass-panel {
+    @apply bg-slate-900/40 backdrop-blur-md border border-slate-800/60 rounded-2xl shadow-xl shadow-black/20 transition-all duration-300;
+  }
+
+  /* NOTE: opacity modifiers on primary-* are NOT used inside @apply –
+     they break with CSS-variable-based colors. Plain CSS rgba() is used instead. */
+  .glass-card {
+    @apply bg-slate-950/50 backdrop-blur-md border border-slate-800/40 rounded-xl transition-all duration-300;
+  }
+  .glass-card:hover {
+    border-color: rgba(var(--primary-500-rgb), 0.3);
+  }
+
+  .glass-card-active {
+    @apply bg-slate-950/70 backdrop-blur-md border rounded-xl shadow-lg transition-all duration-300;
+    border-color:  rgba(var(--primary-500-rgb), 0.5);
+    box-shadow:    0 10px 15px -3px rgba(var(--primary-500-rgb), 0.05),
+                   0  4px  6px -4px rgba(var(--primary-500-rgb), 0.05);
+  }
+
+  /* ── Inputs ─────────────────────────────────────────────────────────── */
+  .glass-input {
+    @apply bg-slate-950/60 border border-slate-800/80 rounded-xl text-slate-100
+           placeholder-slate-500 focus:outline-none
+           transition-all duration-200 px-4 py-2.5 backdrop-blur-sm;
+  }
+  .glass-input:focus {
+    border-color: rgba(var(--primary-500-rgb), 0.6);
+    box-shadow:   0 0 0 1px rgba(var(--primary-500-rgb), 0.3);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────── */
+  .glass-button-primary {
+    @apply bg-gradient-to-r from-primary-600 to-indigo-600
+           hover:from-primary-500 hover:to-indigo-500
+           text-white font-medium px-4 py-2.5 rounded-xl
+           transition-all duration-200
+           active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .glass-button-primary:hover {
+    box-shadow: 0 10px 15px -3px rgba(var(--primary-500-rgb), 0.2),
+                0  4px  6px -4px rgba(var(--primary-500-rgb), 0.2);
+  }
+
+  .glass-button-secondary {
+    @apply bg-slate-900/60 border border-slate-800 hover:bg-slate-800/80
+           text-slate-200 font-medium px-4 py-2.5 rounded-xl
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────────────── */
+  .cyber-badge {
+    @apply text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider backdrop-blur-md border border-opacity-30;
+  }
+}
+
+/* ── Animations ──────────────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.2));
+  }
+  50% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.5));
+  }
+}
+
+.glow-animation {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+/* ── Custom Scrollbars ───────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: rgba(15, 23, 42, 0.3); }
+::-webkit-scrollbar-thumb  { background: rgba(99, 102, 241, 0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.4); }
